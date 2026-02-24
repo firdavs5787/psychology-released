@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistika — Psixologik Baholash</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F9FAFB;
+            --bg-secondary: #F5F7FA;
+            --bg-tertiary: #FEFEFE;
+            --bg-card: #FEFEFE;
+            --text-primary: #5A6B7F;
+            --text-secondary: #7A8A9A;
+            --text-tertiary: #8A9AAA;
+            --text-muted: #A0AAAA;
+            --accent-primary: #8B9DC3;
+            --accent-secondary: #7A8CB3;
+            --accent-tertiary: #D4A574;
+            --accent-soft: #E8EDF5;
+            --border-light: #E8ECEF;
+            --border-medium: #DDE4EA;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.10);
+            --gradient-primary: linear-gradient(135deg, #8B9DC3 0%, #7A8CB3 100%);
+            --gradient-secondary: linear-gradient(135deg, #D4A574 0%, #E8C8A0 100%);
+            --gradient-tertiary: linear-gradient(135deg, #8BA888 0%, #A8C8A8 100%);
+            --gradient-rose: linear-gradient(135deg, #E8A0A0 0%, #D48080 100%);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-tertiary: #334155;
+            --bg-card: #1E293B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --text-tertiary: #64748B;
+            --text-muted: #475569;
+            --accent-primary: #A5B4FC;
+            --accent-secondary: #818CF8;
+            --accent-tertiary: #FDBA74;
+            --accent-soft: #1E293B;
+            --border-light: #334155;
+            --border-medium: #475569;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+            --gradient-primary: linear-gradient(135deg, #A5B4FC 0%, #818CF8 100%);
+            --gradient-secondary: linear-gradient(135deg, #FDBA74 0%, #FB923C 100%);
+            --gradient-tertiary: linear-gradient(135deg, #86EFAC 0%, #4ADE80 100%);
+            --gradient-rose: linear-gradient(135deg, #FCA5A5 0%, #F87171 100%);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background 0.4s, color 0.4s;
+            line-height: 1.6;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* ─── HEADER ─── */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-tertiary);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--accent-primary);
+            transition: transform 0.3s var(--ease-out);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon:hover {
+            transform: rotate(10deg) scale(1.05);
+        }
+
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-secondary);
+            padding: 0.375rem;
+            border-radius: var(--radius-full);
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .lang-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle {
+            width: 48px;
+            height: 48px;
+            border: none;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .moon-icon {
+            display: none;
+        }
+
+        .login-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ─── LAYOUT ─── */
+        .page-wrapper {
+            padding-top: 90px;
+        }
+
+        /* ─── HERO ─── */
+        .stats-hero {
+            background: var(--gradient-primary);
+            padding: 3rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+        }
+
+        .stats-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: 10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        .breadcrumb-current {
+            color: white;
+            font-weight: 600;
+        }
+
+        .hero-title-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .stats-hero h1 {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.03em;
+        }
+
+        .stats-hero h1 span {
+            opacity: 0.8;
+            font-weight: 400;
+            font-size: 0.65em;
+            display: block;
+            margin-top: 0.25rem;
+            letter-spacing: 0;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #86EFAC;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(1.3);
+            }
+        }
+
+        /* ─── FILTER BAR ─── */
+        .filter-bar {
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 76px;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.875rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+
+        .filter-btns {
+            display: flex;
+            gap: 0.375rem;
+            background: var(--bg-secondary);
+            padding: 0.25rem;
+            border-radius: var(--radius-full);
+        }
+
+        .filter-btn {
+            padding: 0.4rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(139, 157, 195, 0.4);
+        }
+
+        /* ─── MAIN CONTENT ─── */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 18px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ─── KPI ─── */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 1.75rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+            animation: fadeUp 0.5s var(--ease-out) both;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .kpi-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .kpi-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .kpi-card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .kpi-card:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+        }
+
+        .kpi-card.blue::after {
+            background: var(--gradient-primary);
+        }
+
+        .kpi-card.amber::after {
+            background: var(--gradient-secondary);
+        }
+
+        .kpi-card.green::after {
+            background: var(--gradient-tertiary);
+        }
+
+        .kpi-card.rose::after {
+            background: var(--gradient-rose);
+        }
+
+        .kpi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .kpi-card.blue .kpi-icon {
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+        }
+
+        .kpi-card.amber .kpi-icon {
+            background: #FDF3E7;
+            color: #D4A574;
+        }
+
+        .kpi-card.green .kpi-icon {
+            background: #EDF5ED;
+            color: #8BA888;
+        }
+
+        .kpi-card.rose .kpi-icon {
+            background: #FDEAEA;
+            color: #D48080;
+        }
+
+        [data-theme="dark"] .kpi-card.amber .kpi-icon {
+            background: rgba(253, 186, 116, 0.15);
+            color: #FDBA74;
+        }
+
+        [data-theme="dark"] .kpi-card.green .kpi-icon {
+            background: rgba(134, 239, 172, 0.15);
+            color: #86EFAC;
+        }
+
+        [data-theme="dark"] .kpi-card.rose .kpi-icon {
+            background: rgba(252, 165, 165, 0.15);
+            color: #FCA5A5;
+        }
+
+        .kpi-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+        }
+
+        .kpi-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 0.6rem;
+        }
+
+        .kpi-change {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .kpi-change.up {
+            color: #8BA888;
+        }
+
+        .kpi-change.down {
+            color: #D48080;
+        }
+
+        .kpi-change span {
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* ─── CHART GRIDS ─── */
+        .chart-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .chart-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 1.75rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s;
+            animation: fadeUp 0.5s var(--ease-out) 0.25s both;
+        }
+
+        .chart-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .chart-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .chart-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+            white-space: nowrap;
+        }
+
+        /* ─── BAR CHART ─── */
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 160px 1fr 48px;
+            align-items: center;
+            gap: 0.875rem;
+        }
+
+        .bar-name {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bar-track {
+            height: 10px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            width: 0;
+            transition: width 1.4s var(--ease-out);
+        }
+
+        .bar-fill.blue {
+            background: var(--gradient-primary);
+        }
+
+        .bar-fill.amber {
+            background: var(--gradient-secondary);
+        }
+
+        .bar-fill.green {
+            background: var(--gradient-tertiary);
+        }
+
+        .bar-fill.rose {
+            background: var(--gradient-rose);
+        }
+
+        .bar-fill.purple {
+            background: linear-gradient(135deg, #C084FC 0%, #A855F7 100%);
+        }
+
+        .bar-pct {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        /* ─── DONUT ─── */
+        .donut-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .donut-wrap {
+            position: relative;
+            flex-shrink: 0;
+            width: 140px;
+            height: 140px;
+        }
+
+        .donut-svg {
+            width: 140px;
+            height: 140px;
+            transform: rotate(-90deg);
+        }
+
+        .donut-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-total {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .donut-total-label {
+            font-size: 0.6875rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .donut-legend {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .legend-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .legend-name {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .legend-val {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* ─── GENDER BARS ─── */
+        .gender-split {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .gender-bar-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .gender-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .gender-bar-label strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .gender-bar-track {
+            height: 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .gender-bar-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            width: 0;
+            transition: width 1.4s var(--ease-out);
+        }
+
+        .gender-bar-fill.male {
+            background: var(--gradient-primary);
+        }
+
+        .gender-bar-fill.female {
+            background: var(--gradient-secondary);
+        }
+
+        /* ─── SCORE BARS ─── */
+        .score-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .score-bar-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .score-bar {
+            width: 100%;
+            max-width: 48px;
+            border-radius: 6px 6px 0 0;
+            min-height: 4px;
+            height: 0;
+            transition: height 1.4s var(--ease-out);
+        }
+
+        .score-count {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .score-range {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* ─── LINE CHART ─── */
+        .line-chart-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        .line-chart-labels span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .line-svg {
+            width: 100%;
+            height: 140px;
+            overflow: visible;
+        }
+
+        /* ─── CATEGORY RINGS ─── */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.875rem;
+        }
+
+        .cat-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px solid var(--border-light);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cat-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cat-icon {
+            font-size: 1.5rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cat-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .cat-ring {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+
+        .cat-ring svg {
+            width: 60px;
+            height: 60px;
+            transform: rotate(-90deg);
+        }
+
+        .cat-ring-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        /* ─── TABLE ─── */
+        .table-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.5s var(--ease-out) 0.4s both;
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 1.75rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .table-title {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .table-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        .export-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1.125rem;
+            border: 1px solid var(--border-medium);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+        }
+
+        .export-btn:hover {
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .export-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            background: var(--bg-secondary);
+        }
+
+        th {
+            padding: 0.875rem 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th:last-child {
+            text-align: center;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-light);
+            transition: background 0.15s;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            vertical-align: middle;
+        }
+
+        .test-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .test-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .test-name-text {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .test-questions {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.1rem;
+        }
+
+        .grade-badge {
+            display: inline-flex;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+        }
+
+        .score-cell {
+            font-weight: 700;
+        }
+
+        .score-cell.high {
+            color: #8BA888;
+        }
+
+        .score-cell.mid {
+            color: #D4A574;
+        }
+
+        .score-cell.low {
+            color: #D48080;
+        }
+
+        .mini-progress {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .mini-bar-track {
+            flex: 1;
+            height: 6px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .mini-bar-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+        }
+
+        .mini-pct {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            min-width: 32px;
+            text-align: right;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background: #EDF5ED;
+            color: #8BA888;
+        }
+
+        [data-theme="dark"] .status-badge.active {
+            background: rgba(134, 239, 172, 0.15);
+            color: #86EFAC;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* ─── TOP STUDENTS + ACTIVITY ─── */
+        .top-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .student-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .student-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius-lg);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .student-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .rank-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .rank-badge.gold {
+            background: linear-gradient(135deg, #F59E0B, #FCD34D);
+            color: white;
+        }
+
+        .rank-badge.silver {
+            background: linear-gradient(135deg, #94A3B8, #CBD5E1);
+            color: white;
+        }
+
+        .rank-badge.bronze {
+            background: linear-gradient(135deg, #D4A574, #E8C8A0);
+            color: white;
+        }
+
+        .rank-badge.plain {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+        }
+
+        .student-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .student-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .student-grade {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .student-score {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .student-tests {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        /* ─── ACTIVITY ─── */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.875rem;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.blue {
+            background: var(--accent-soft);
+        }
+
+        .activity-icon.green {
+            background: #EDF5ED;
+        }
+
+        .activity-icon.amber {
+            background: #FDF3E7;
+        }
+
+        [data-theme="dark"] .activity-icon.green {
+            background: rgba(134, 239, 172, 0.15);
+        }
+
+        [data-theme="dark"] .activity-icon.amber {
+            background: rgba(253, 186, 116, 0.15);
+        }
+
+        .activity-body {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-size: 0.8125rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .activity-text strong {
+            font-weight: 700;
+        }
+
+        .activity-time {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* ─── FOOTER ─── */
+        .page-footer {
+            background: var(--bg-tertiary);
+            border-top: 1px solid var(--border-light);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1100px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chart-grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cat-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .top-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 1rem;
+            }
+
+            .language-selector,
+            .theme-toggle {
+                display: none;
+            }
+
+            .main-content {
+                padding: 1.5rem 1rem 3rem;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.875rem;
+            }
+
+            .chart-grid-2,
+            .chart-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .cat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-hero {
+                padding: 2rem 1rem 3rem;
+            }
+
+            .bar-row {
+                grid-template-columns: 120px 1fr 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </a>
+                <div>
+                    <div class="logo-title">Psixologik Baholash</div>
+                    <div class="logo-subtitle">O'quvchilar tahlil tizimi</div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <div class="language-selector">
+                    <button class="lang-btn active">UZ</button>
+                    <button class="lang-btn">RU</button>
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <a href="login.html" class="login-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    Kirish
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- HERO -->
+        <section class="stats-hero">
+            <div class="hero-inner">
+                <div class="breadcrumb"><a href="index.html">Bosh sahifa</a> / <span
+                        class="breadcrumb-current">Statistika</span></div>
+                <div class="hero-title-row">
+                    <h1>Platforma Statistikasi <span>Jonli ma'lumotlar va tahlillar</span></h1>
+                    <div class="hero-meta">
+                        <div class="hero-meta-item">
+                            <div class="live-dot"></div> Jonli yangilanish
+                        </div>
+                        <div class="hero-meta-item">📅 Oxirgi yangilanish: Bugun</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTER BAR -->
+        <div class="filter-bar">
+            <div class="filter-inner">
+                <div class="filter-group">
+                    <span class="filter-label">Davr</span>
+                    <div class="filter-btns">
+                        <button class="filter-btn" onclick="setFilter(this)">Bugun</button>
+                        <button class="filter-btn" onclick="setFilter(this)">Bu hafta</button>
+                        <button class="filter-btn active" onclick="setFilter(this)">Bu oy</button>
+                        <button class="filter-btn" onclick="setFilter(this)">Bu yil</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Sinf</span>
+                    <div class="filter-btns">
+                        <button class="filter-btn active" onclick="setFilter(this)">Barchasi</button>
+                        <button class="filter-btn" onclick="setFilter(this)">5–6 sinf</button>
+                        <button class="filter-btn" onclick="setFilter(this)">7–8 sinf</button>
+                        <button class="filter-btn" onclick="setFilter(this)">9–11 sinf</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN -->
+        <main class="main-content">
+
+            <!-- KPI -->
+            <p class="section-title">Asosiy ko'rsatkichlar</p>
+            <div class="kpi-grid">
+                <div class="kpi-card blue">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <div class="kpi-label">Jami foydalanuvchilar</div>
+                    <div class="kpi-value" data-target="1248">0</div>
+                    <div class="kpi-change up">↑ +12.4% <span>o'tgan oyga nisbatan</span></div>
+                </div>
+                <div class="kpi-card amber">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 11 12 14 22 4" />
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                        </svg>
+                    </div>
+                    <div class="kpi-label">Topshirilgan testlar</div>
+                    <div class="kpi-value" data-target="4362">0</div>
+                    <div class="kpi-change up">↑ +8.7% <span>o'tgan oyga nisbatan</span></div>
+                </div>
+                <div class="kpi-card green">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                    </div>
+                    <div class="kpi-label">O'rtacha ball</div>
+                    <div class="kpi-value" data-target="68" data-suffix="%">0</div>
+                    <div class="kpi-change down">↓ −2.1% <span>o'tgan oyga nisbatan</span></div>
+                </div>
+                <div class="kpi-card rose">
+                    <div class="kpi-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                    </div>
+                    <div class="kpi-label">Faol testlar</div>
+                    <div class="kpi-value" data-target="5">0</div>
+                    <div class="kpi-change up">Barcha testlar faol</div>
+                </div>
+            </div>
+
+            <!-- Row 1: Bar Chart (2/3) + Donut (1/3) -->
+            <div class="chart-grid-3" style="margin-bottom:1.25rem;">
+                <div class="chart-card" style="grid-column:span 2;">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Testlarda ishtirok darajasi</div>
+                            <div class="chart-subtitle">Har bir test bo'yicha o'quvchilar foizi</div>
+                        </div>
+                        <span class="chart-badge">Bu oy</span>
+                    </div>
+                    <div class="bar-chart">
+                        <div class="bar-row">
+                            <div class="bar-name">Shaxsiyat tahlili</div>
+                            <div class="bar-track">
+                                <div class="bar-fill blue" data-w="82"></div>
+                            </div>
+                            <div class="bar-pct">82%</div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-name">IQ va mantiq</div>
+                            <div class="bar-track">
+                                <div class="bar-fill amber" data-w="74"></div>
+                            </div>
+                            <div class="bar-pct">74%</div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-name">Hissiy intellekt (EQ)</div>
+                            <div class="bar-track">
+                                <div class="bar-fill green" data-w="68"></div>
+                            </div>
+                            <div class="bar-pct">68%</div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-name">Kasbga yo'naltirish</div>
+                            <div class="bar-track">
+                                <div class="bar-fill purple" data-w="55"></div>
+                            </div>
+                            <div class="bar-pct">55%</div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-name">Stress chidamliligi</div>
+                            <div class="bar-track">
+                                <div class="bar-fill rose" data-w="41"></div>
+                            </div>
+                            <div class="bar-pct">41%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Sinf taqsimoti</div>
+                            <div class="chart-subtitle">O'quvchilar sinflar bo'yicha</div>
+                        </div>
+                    </div>
+                    <div class="donut-section">
+                        <div class="donut-wrap">
+                            <svg class="donut-svg" viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--bg-secondary)"
+                                    stroke-width="3" />
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#8B9DC3" stroke-width="3"
+                                    stroke-dasharray="28 72" stroke-dashoffset="0" />
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#D4A574" stroke-width="3"
+                                    stroke-dasharray="35 65" stroke-dashoffset="-28" />
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#8BA888" stroke-width="3"
+                                    stroke-dasharray="37 63" stroke-dashoffset="-63" />
+                            </svg>
+                            <div class="donut-center">
+                                <div class="donut-total">1248</div>
+                                <div class="donut-total-label">jami</div>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="legend-item">
+                                <div class="legend-left">
+                                    <div class="legend-dot" style="background:#8B9DC3;"></div>
+                                    <div class="legend-name">5–6 sinf</div>
+                                </div>
+                                <div class="legend-val">28%</div>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-left">
+                                    <div class="legend-dot" style="background:#D4A574;"></div>
+                                    <div class="legend-name">7–8 sinf</div>
+                                </div>
+                                <div class="legend-val">35%</div>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-left">
+                                    <div class="legend-dot" style="background:#8BA888;"></div>
+                                    <div class="legend-name">9–11 sinf</div>
+                                </div>
+                                <div class="legend-val">37%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--border-light);">
+                        <div class="chart-subtitle" style="margin-bottom:0.875rem;">Jins bo'yicha taqsimot</div>
+                        <div class="gender-split">
+                            <div class="gender-bar-row">
+                                <div class="gender-bar-label"><span>👦 O'g'illar</span><strong>54%</strong></div>
+                                <div class="gender-bar-track">
+                                    <div class="gender-bar-fill male" data-w="54"></div>
+                                </div>
+                            </div>
+                            <div class="gender-bar-row">
+                                <div class="gender-bar-label"><span>👧 Qizlar</span><strong>46%</strong></div>
+                                <div class="gender-bar-track">
+                                    <div class="gender-bar-fill female" data-w="46"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Line Chart + Score Dist -->
+            <div class="chart-grid-2" style="margin-bottom:1.25rem;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Haftalik faollik</div>
+                            <div class="chart-subtitle">So'nggi 7 kun ichida topshirilgan testlar</div>
+                        </div>
+                        <span class="chart-badge">↑ +18%</span>
+                    </div>
+                    <svg class="line-svg" viewBox="0 0 400 130" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#8B9DC3" stop-opacity="0.22" />
+                                <stop offset="100%" stop-color="#8B9DC3" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <line x1="0" y1="30" x2="400" y2="30" stroke="var(--border-light)" stroke-width="1" />
+                        <line x1="0" y1="65" x2="400" y2="65" stroke="var(--border-light)" stroke-width="1" />
+                        <line x1="0" y1="100" x2="400" y2="100" stroke="var(--border-light)" stroke-width="1" />
+                        <text x="2" y="28" font-size="9" fill="var(--text-muted)">120</text>
+                        <text x="2" y="63" font-size="9" fill="var(--text-muted)">70</text>
+                        <text x="2" y="98" font-size="9" fill="var(--text-muted)">20</text>
+                        <!-- data: Du=65,Se=88,Ch=72,Pa=95,Ju=110,Sh=82,Ya=118 → scale 0-120 to px 100-0 -->
+                        <path d="M50,46 L108,18 L167,40 L225,8 L284,0 L342,22 L400,2 L400,105 L50,105 Z"
+                            fill="url(#areaGrad)" />
+                        <path d="M50,46 L108,18 L167,40 L225,8 L284,0 L342,22 L400,2" fill="none" stroke="#8B9DC3"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="50" cy="46" r="4" fill="white" stroke="#8B9DC3" stroke-width="2" />
+                        <circle cx="108" cy="18" r="4" fill="white" stroke="#8B9DC3" stroke-width="2" />
+                        <circle cx="167" cy="40" r="4" fill="white" stroke="#8B9DC3" stroke-width="2" />
+                        <circle cx="225" cy="8" r="4" fill="white" stroke="#8B9DC3" stroke-width="2" />
+                        <circle cx="284" cy="0" r="5" fill="#8B9DC3" stroke="white" stroke-width="2" />
+                        <circle cx="342" cy="22" r="4" fill="white" stroke="#8B9DC3" stroke-width="2" />
+                        <circle cx="400" cy="2" r="4" fill="white" stroke="#8B9DC3" stroke-width="2" />
+                    </svg>
+                    <div class="line-chart-labels">
+                        <span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span>
+                    </div>
+                    <div
+                        style="display:flex; gap:1.5rem; margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border-light);">
+                        <div>
+                            <div class="kpi-label">Eng yuqori kun</div>
+                            <div style="font-weight:700;font-size:1rem;color:var(--text-primary);">Juma — 110</div>
+                        </div>
+                        <div>
+                            <div class="kpi-label">O'rtacha/kun</div>
+                            <div style="font-weight:700;font-size:1rem;color:var(--text-primary);">90 ta test</div>
+                        </div>
+                        <div>
+                            <div class="kpi-label">Jami hafta</div>
+                            <div style="font-weight:700;font-size:1rem;color:var(--text-primary);">630 ta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Ball taqsimoti</div>
+                            <div class="chart-subtitle">O'quvchilar natijasi bo'yicha</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:flex-end; gap:0.75rem; height:120px; padding:0 0.5rem;">
+                        <div class="score-col">
+                            <div class="score-count">148</div>
+                            <div class="score-bar-wrap">
+                                <div class="score-bar" data-h="40"
+                                    style="background:linear-gradient(135deg,#E8A0A0,#D48080);"></div>
+                            </div>
+                            <div class="score-range">0–40%</div>
+                        </div>
+                        <div class="score-col">
+                            <div class="score-count">312</div>
+                            <div class="score-bar-wrap">
+                                <div class="score-bar" data-h="84"
+                                    style="background:linear-gradient(135deg,#D4A574,#E8C8A0);"></div>
+                            </div>
+                            <div class="score-range">41–55%</div>
+                        </div>
+                        <div class="score-col">
+                            <div class="score-count">510</div>
+                            <div class="score-bar-wrap">
+                                <div class="score-bar" data-h="110"
+                                    style="background:linear-gradient(135deg,#8B9DC3,#7A8CB3);"></div>
+                            </div>
+                            <div class="score-range">56–70%</div>
+                        </div>
+                        <div class="score-col">
+                            <div class="score-count">220</div>
+                            <div class="score-bar-wrap">
+                                <div class="score-bar" data-h="59"
+                                    style="background:linear-gradient(135deg,#8BA888,#A8C8A8);"></div>
+                            </div>
+                            <div class="score-range">71–85%</div>
+                        </div>
+                        <div class="score-col">
+                            <div class="score-count">58</div>
+                            <div class="score-bar-wrap">
+                                <div class="score-bar" data-h="16"
+                                    style="background:linear-gradient(135deg,#C084FC,#A855F7);"></div>
+                            </div>
+                            <div class="score-range">86–100%</div>
+                        </div>
+                    </div>
+                    <div
+                        style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border-light); display:flex; flex-wrap:wrap; gap:0.875rem;">
+                        <div>
+                            <div class="kpi-label">Median ball</div>
+                            <div style="font-weight:700;font-size:1rem;color:var(--text-primary);">64%</div>
+                        </div>
+                        <div>
+                            <div class="kpi-label">A'lo o'quvchilar</div>
+                            <div style="font-weight:700;font-size:1rem;color:#8BA888;">58 ta</div>
+                        </div>
+                        <div>
+                            <div class="kpi-label">Yaxshilash zarur</div>
+                            <div style="font-weight:700;font-size:1rem;color:#D48080;">148 ta</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category rings -->
+            <p class="section-title">Kategoriya samaradorligi</p>
+            <div class="chart-card" style="margin-bottom:2.5rem;">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">Test kategoriyalari bo'yicha o'rtacha natija</div>
+                        <div class="chart-subtitle">Foizda ifodalangan</div>
+                    </div>
+                </div>
+                <div class="cat-grid">
+                    <div class="cat-item">
+                        <div class="cat-icon">🧠</div>
+                        <div class="cat-ring">
+                            <svg viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--bg-secondary)"
+                                    stroke-width="3.5" />
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#8B9DC3" stroke-width="3.5"
+                                    stroke-dasharray="76 24" stroke-dashoffset="25" />
+                            </svg>
+                            <div class="cat-ring-label">76%</div>
+                        </div>
+                        <div class="cat-name">Shaxsiyat tahlili</div>
+                    </div>
+                    <div class="cat-item">
+                        <div class="cat-icon">🔢</div>
+                        <div class="cat-ring">
+                            <svg viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--bg-secondary)"
+                                    stroke-width="3.5" />
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#D4A574" stroke-width="3.5"
+                                    stroke-dasharray="68 32" stroke-dashoffset="25" />
+                            </svg>
+                            <div class="cat-ring-label">68%</div>
+                        </div>
+                        <div class="cat-name">IQ va mantiq</div>
+                    </div>
+                    <div class="cat-item">
+                        <div class="cat-icon">💛</div>
+                        <div class="cat-ring">
+                            <svg viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--bg-secondary)"
+                                    stroke-width="3.5" />
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#8BA888" stroke-width="3.5"
+                                    stroke-dasharray="71 29" stroke-dashoffset="25" />
+                            </svg>
+                            <div class="cat-ring-label">71%</div>
+                        </div>
+                        <div class="cat-name">Hissiy intellekt</div>
+                    </div>
+                    <div class="cat-item">
+                        <div class="cat-icon">🧘</div>
+                        <div class="cat-ring">
+                            <svg viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--bg-secondary)"
+                                    stroke-width="3.5" />
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#E8A0A0" stroke-width="3.5"
+                                    stroke-dasharray="58 42" stroke-dashoffset="25" />
+                            </svg>
+                            <div class="cat-ring-label">58%</div>
+                        </div>
+                        <div class="cat-name">Stress chidamliligi</div>
+                    </div>
+                    <div class="cat-item">
+                        <div class="cat-icon">🎯</div>
+                        <div class="cat-ring">
+                            <svg viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--bg-secondary)"
+                                    stroke-width="3.5" />
+                                <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#C084FC" stroke-width="3.5"
+                                    stroke-dasharray="62 38" stroke-dashoffset="25" />
+                            </svg>
+                            <div class="cat-ring-label">62%</div>
+                        </div>
+                        <div class="cat-name">Kasbga yo'naltirish</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Students + Activity -->
+            <p class="section-title">So'nggi faollik</p>
+            <div class="top-row">
+                <div class="chart-card" style="margin-bottom:0;">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">🏆 Top o'quvchilar</div>
+                            <div class="chart-subtitle">Bu oy eng yuqori natija ko'rsatganlar</div>
+                        </div>
+                        <span class="chart-badge">Top 7</span>
+                    </div>
+                    <div class="student-list">
+                        <div class="student-item">
+                            <div class="rank-badge gold">1</div>
+                            <div class="student-avatar" style="background:linear-gradient(135deg,#8B9DC3,#7A8CB3);">AJ
+                            </div>
+                            <div class="student-info">
+                                <div class="student-name">Alisher Jurayev</div>
+                                <div class="student-grade">10-sinf</div>
+                            </div>
+                            <div>
+                                <div class="student-score">94%</div>
+                                <div class="student-tests">5/5 test</div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="rank-badge silver">2</div>
+                            <div class="student-avatar" style="background:linear-gradient(135deg,#D4A574,#E8C8A0);">MK
+                            </div>
+                            <div class="student-info">
+                                <div class="student-name">Malika Karimova</div>
+                                <div class="student-grade">11-sinf</div>
+                            </div>
+                            <div>
+                                <div class="student-score">91%</div>
+                                <div class="student-tests">5/5 test</div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="rank-badge bronze">3</div>
+                            <div class="student-avatar" style="background:linear-gradient(135deg,#8BA888,#A8C8A8);">SO
+                            </div>
+                            <div class="student-info">
+                                <div class="student-name">Sardor Ochilov</div>
+                                <div class="student-grade">9-sinf</div>
+                            </div>
+                            <div>
+                                <div class="student-score">89%</div>
+                                <div class="student-tests">4/5 test</div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="rank-badge plain">4</div>
+                            <div class="student-avatar" style="background:linear-gradient(135deg,#C084FC,#A855F7);">ZT
+                            </div>
+                            <div class="student-info">
+                                <div class="student-name">Zilola Tosheva</div>
+                                <div class="student-grade">11-sinf</div>
+                            </div>
+                            <div>
+                                <div class="student-score">87%</div>
+                                <div class="student-tests">5/5 test</div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="rank-badge plain">5</div>
+                            <div class="student-avatar" style="background:linear-gradient(135deg,#E8A0A0,#D48080);">BB
+                            </div>
+                            <div class="student-info">
+                                <div class="student-name">Bobur Botirov</div>
+                                <div class="student-grade">10-sinf</div>
+                            </div>
+                            <div>
+                                <div class="student-score">85%</div>
+                                <div class="student-tests">4/5 test</div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="rank-badge plain">6</div>
+                            <div class="student-avatar" style="background:linear-gradient(135deg,#8B9DC3,#7A8CB3);">NH
+                            </div>
+                            <div class="student-info">
+                                <div class="student-name">Nilufar Hasanova</div>
+                                <div class="student-grade">8-sinf</div>
+                            </div>
+                            <div>
+                                <div class="student-score">83%</div>
+                                <div class="student-tests">5/5 test</div>
+                            </div>
+                        </div>
+                        <div class="student-item">
+                            <div class="rank-badge plain">7</div>
+                            <div class="student-avatar" style="background:linear-gradient(135deg,#D4A574,#E8C8A0);">RY
+                            </div>
+                            <div class="student-info">
+                                <div class="student-name">Ravshan Yusupov</div>
+                                <div class="student-grade">9-sinf</div>
+                            </div>
+                            <div>
+                                <div class="student-score">81%</div>
+                                <div class="student-tests">3/5 test</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card" style="margin-bottom:0;">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">⚡ So'nggi harakatlar</div>
+                            <div class="chart-subtitle">Platformadagi so'nggi voqealar</div>
+                        </div>
+                        <div class="live-dot"></div>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon blue">✅</div>
+                            <div class="activity-body">
+                                <div class="activity-text"><strong>Alisher J.</strong> IQ testini yakunladi — 92%</div>
+                                <div class="activity-time">2 daqiqa oldin</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon green">🆕</div>
+                            <div class="activity-body">
+                                <div class="activity-text"><strong>Gulnora R.</strong> platformaga ro'yxatdan o'tdi
+                                </div>
+                                <div class="activity-time">5 daqiqa oldin</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon blue">✅</div>
+                            <div class="activity-body">
+                                <div class="activity-text"><strong>Sardor O.</strong> Shaxsiyat testini topshirdi — 78%
+                                </div>
+                                <div class="activity-time">12 daqiqa oldin</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon amber">⭐</div>
+                            <div class="activity-body">
+                                <div class="activity-text"><strong>Malika K.</strong> 90% dan oshiq ball oldi!</div>
+                                <div class="activity-time">18 daqiqa oldin</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon blue">✅</div>
+                            <div class="activity-body">
+                                <div class="activity-text"><strong>Jasur N.</strong> EQ testini yakunladi — 65%</div>
+                                <div class="activity-time">24 daqiqa oldin</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon green">🆕</div>
+                            <div class="activity-body">
+                                <div class="activity-text"><strong>Dilnoza S.</strong> platformaga qo'shildi</div>
+                                <div class="activity-time">31 daqiqa oldin</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon blue">✅</div>
+                            <div class="activity-body">
+                                <div class="activity-text"><strong>Bobur B.</strong> Stress testini topshirdi — 71%
+                                </div>
+                                <div class="activity-time">45 daqiqa oldin</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon amber">📊</div>
+                            <div class="activity-body">
+                                <div class="activity-text">Oylik hisobot avtomatik tayyorlandi</div>
+                                <div class="activity-time">1 soat oldin</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tests Table -->
+            <p class="section-title">Testlar jadvali</p>
+            <div class="table-card">
+                <div class="table-header">
+                    <div>
+                        <div class="table-title">Barcha faol testlar</div>
+                        <div class="table-subtitle">5 ta test — barchasi faol holda</div>
+                    </div>
+                    <button class="export-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Excel yuklab olish
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test nomi</th>
+                            <th>Sinf darajasi</th>
+                            <th>Ishtirokchilar</th>
+                            <th>O'rtacha ball</th>
+                            <th>Ishtirok %</th>
+                            <th>Holati</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="test-name-cell">
+                                    <div class="test-dot" style="background:#8B9DC3;"></div>
+                                    <div>
+                                        <div class="test-name-text">Shaxsiyat tahlili</div>
+                                        <div class="test-questions">40 ta savol</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="grade-badge">5–11 sinf</span></td>
+                            <td>1,024</td>
+                            <td class="score-cell high">76%</td>
+                            <td>
+                                <div class="mini-progress">
+                                    <div class="mini-bar-track">
+                                        <div class="mini-bar-fill"
+                                            style="width:82%;background:var(--gradient-primary);"></div>
+                                    </div><span class="mini-pct">82%</span>
+                                </div>
+                            </td>
+                            <td style="text-align:center;"><span class="status-badge active"><span
+                                        class="status-dot"></span>Faol</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="test-name-cell">
+                                    <div class="test-dot" style="background:#D4A574;"></div>
+                                    <div>
+                                        <div class="test-name-text">IQ va mantiqiy fikrlash</div>
+                                        <div class="test-questions">35 ta savol</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="grade-badge">7–11 sinf</span></td>
+                            <td>924</td>
+                            <td class="score-cell mid">68%</td>
+                            <td>
+                                <div class="mini-progress">
+                                    <div class="mini-bar-track">
+                                        <div class="mini-bar-fill"
+                                            style="width:74%;background:var(--gradient-secondary);"></div>
+                                    </div><span class="mini-pct">74%</span>
+                                </div>
+                            </td>
+                            <td style="text-align:center;"><span class="status-badge active"><span
+                                        class="status-dot"></span>Faol</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="test-name-cell">
+                                    <div class="test-dot" style="background:#8BA888;"></div>
+                                    <div>
+                                        <div class="test-name-text">Hissiy intellekt (EQ)</div>
+                                        <div class="test-questions">30 ta savol</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="grade-badge">5–11 sinf</span></td>
+                            <td>848</td>
+                            <td class="score-cell high">71%</td>
+                            <td>
+                                <div class="mini-progress">
+                                    <div class="mini-bar-track">
+                                        <div class="mini-bar-fill"
+                                            style="width:68%;background:var(--gradient-tertiary);"></div>
+                                    </div><span class="mini-pct">68%</span>
+                                </div>
+                            </td>
+                            <td style="text-align:center;"><span class="status-badge active"><span
+                                        class="status-dot"></span>Faol</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="test-name-cell">
+                                    <div class="test-dot" style="background:#C084FC;"></div>
+                                    <div>
+                                        <div class="test-name-text">Kasbga yo'naltirish</div>
+                                        <div class="test-questions">45 ta savol</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="grade-badge">8–11 sinf</span></td>
+                            <td>686</td>
+                            <td class="score-cell mid">62%</td>
+                            <td>
+                                <div class="mini-progress">
+                                    <div class="mini-bar-track">
+                                        <div class="mini-bar-fill"
+                                            style="width:55%;background:linear-gradient(135deg,#C084FC,#A855F7);"></div>
+                                    </div><span class="mini-pct">55%</span>
+                                </div>
+                            </td>
+                            <td style="text-align:center;"><span class="status-badge active"><span
+                                        class="status-dot"></span>Faol</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="test-name-cell">
+                                    <div class="test-dot" style="background:#E8A0A0;"></div>
+                                    <div>
+                                        <div class="test-name-text">Stressga chidamlilik</div>
+                                        <div class="test-questions">25 ta savol</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="grade-badge">5–11 sinf</span></td>
+                            <td>512</td>
+                            <td class="score-cell low">58%</td>
+                            <td>
+                                <div class="mini-progress">
+                                    <div class="mini-bar-track">
+                                        <div class="mini-bar-fill"
+                                            style="width:41%;background:linear-gradient(135deg,#E8A0A0,#D48080);"></div>
+                                    </div><span class="mini-pct">41%</span>
+                                </div>
+                            </td>
+                            <td style="text-align:center;"><span class="status-badge active"><span
+                                        class="status-dot"></span>Faol</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer class="page-footer">
+            © 2024 Psixologik Baholash Platformasi. Barcha huquqlar himoyalangan.
+        </footer>
+    </div>
+
+    <script>
+        /* Theme toggle */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const dark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', dark ? 'light' : 'dark');
+            document.querySelector('.sun-icon').style.display = dark ? 'block' : 'none';
+            document.querySelector('.moon-icon').style.display = dark ? 'none' : 'block';
+        }
+
+        /* Filter buttons */
+        function setFilter(btn) {
+            btn.closest('.filter-btns').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        /* Counter animation */
+        function animateCount(el, target, suffix, duration) {
+            const start = performance.now();
+            const update = now => {
+                const t = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.round(eased * target).toLocaleString('uz') + suffix;
+                if (t < 1) requestAnimationFrame(update);
+            };
+            requestAnimationFrame(update);
+        }
+
+        /* IntersectionObserver to trigger animations on scroll */
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+
+                el.querySelectorAll('[data-target]').forEach(el => {
+                    animateCount(el, +el.dataset.target, el.dataset.suffix || '', 1400);
+                });
+                el.querySelectorAll('.bar-fill[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
+                el.querySelectorAll('.gender-bar-fill[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
+                el.querySelectorAll('.score-bar[data-h]').forEach(el => { el.style.height = el.dataset.h + 'px'; });
+
+                obs.unobserve(el);
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.kpi-grid, .chart-card, .table-card').forEach(el => obs.observe(el));
+    </script>
+</body>
+
+</html>

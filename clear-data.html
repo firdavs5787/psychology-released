@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma'lumotlarni Tozalash - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            margin: 0;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+
+        .steps {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .steps h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .steps ol {
+            margin-left: 20px;
+            color: #555;
+            line-height: 2;
+        }
+
+        .steps ol li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔄 Ma'lumotlarni Tozalash</h1>
+        <p class="subtitle">Admin profil ma'lumotlarini yangilash uchun</p>
+
+        <div class="info-box">
+            <h3>📋 Yangi Admin Ma'lumotlari:</h3>
+            <ul>
+                <li><strong>Ism:</strong> Saodat Muminova Jo'rayevna</li>
+                <li><strong>Rol:</strong> Maktab Psixologi</li>
+                <li><strong>Telefon:</strong> +998935890977</li>
+                <li><strong>Viloyat:</strong> Surxondaryo</li>
+                <li><strong>Tuman:</strong> Bandixon tumani</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <p><strong>⚠️ Diqqat:</strong> Bu amal barcha eski ma'lumotlarni o'chiradi va yangi ma'lumotlarni yuklaydi.
+            </p>
+        </div>
+
+        <button class="btn btn-primary" onclick="clearAndReload()">
+            ✨ Ma'lumotlarni Tozalash va Yangilash
+        </button>
+
+        <button class="btn btn-secondary" onclick="window.location.href='admin.html'">
+            ← Admin Panelga Qaytish
+        </button>
+
+        <div id="status" class="status"></div>
+
+        <div class="steps">
+            <h3>📝 Keyingi Qadamlar:</h3>
+            <ol>
+                <li>Yuqoridagi tugmani bosing</li>
+                <li>Sahifa avtomatik yangilanadi</li>
+                <li>Admin panelga kiring (username: <code>admin</code>, password: <code>admin</code>)</li>
+                <li>Profil sahifasida yangi ma'lumotlarni ko'ring</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function clearAndReload() {
+            const statusEl = document.getElementById('status');
+
+            try {
+                // Clear all localStorage
+                localStorage.clear();
+
+                // Show success message
+                statusEl.className = 'status success';
+                statusEl.innerHTML = '✅ Ma\'lumotlar muvaffaqiyatli tozalandi! Sahifa yangilanmoqda...';
+
+                // Reload page after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 2000);
+
+            } catch (error) {
+                statusEl.className = 'status error';
+                statusEl.innerHTML = '❌ Xatolik: ' + error.message;
+            }
+        }
+    </script>
+</body>
+
+</html>
